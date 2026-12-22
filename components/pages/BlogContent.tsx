@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { getAllPosts } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
-import styles from "../../app/blog/page.module.css";
+import styles from "./BlogContent.module.css";
 
 export default function BlogContent({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);

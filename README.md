@@ -23,8 +23,13 @@ Abre em [http://localhost:3000](http://localhost:3000).
 ## Estrutura
 
 ```
-app/            rotas (App Router) — PT na raiz, EN espelhado em app/en/*
-components/     componentes de UI e components/pages/*Content.tsx (conteúdo de cada rota)
+app/            rotas (App Router) em dois grupos — app/(pt)/* e app/(en)/en/*
+                Cada grupo tem seu layout raiz só pra declarar o `lang` certo;
+                o documento em si (fontes, <head>, tema) é único, em
+                components/RootDocument.tsx
+components/     componentes de UI e components/pages/*Content.tsx (conteúdo de cada
+                rota, com o CSS Module ao lado — as rotas PT e EN renderizam os
+                mesmos componentes)
 content/        MDX + frontmatter: projects/, posts/, experience/, pages/
 lib/            leitura de content/ (content.ts), i18n (i18n.ts), formatação (format.ts)
 public/         assets estáticos — imagens de projetos em public/projects/<slug>/
