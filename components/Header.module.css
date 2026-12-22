@@ -18,6 +18,9 @@
 .links {
   display: flex;
   flex-wrap: wrap;
+  /* sem isso o switch de tema estica pra altura da linha, em vez de ficar
+     alinhado com os links de texto */
+  align-items: center;
   gap: 10px 18px;
 }
 

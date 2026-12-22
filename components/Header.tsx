@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
+import CvDownloadLink from "./CvDownloadLink";
 import { getDictionary, localizedPath, type Lang } from "@/lib/i18n";
 import styles from "./Header.module.css";
 
@@ -33,18 +35,9 @@ export default function Header({ lang, currentPath }: HeaderProps) {
             {item.title}
           </Link>
         ))}
-        {/* iOS Safari ignora o atributo `download` em PDFs e abre o viewer
-            nativo por cima da página inteira — target="_blank" garante que
-            isso acontece numa aba nova, sem perder o site (nav incluído). */}
-        <a
-          href={`/cv/victoria-botelho-martins-${lang}.pdf`}
-          download
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {dict.nav.downloadPdf}
-        </a>
+        <CvDownloadLink lang={lang}>{dict.nav.downloadPdf}</CvDownloadLink>
         <Link href={localizedPath(currentPath, otherLang)}>{otherLang.toUpperCase()}</Link>
+        <ThemeToggle lang={lang} />
       </div>
     </nav>
   );

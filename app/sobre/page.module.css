@@ -10,7 +10,7 @@
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0.01em;
-  color: #c9c9c4;
+  color: var(--color-body);
   max-width: 640px;
   /* Era `justify`. Sem hifenização (o browser não hifeniza pt-BR por padrão),
      justificar uma coluna estreita abre rios de espaço entre as palavras. */

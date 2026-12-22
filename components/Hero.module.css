@@ -13,7 +13,7 @@
   right: -40px;
   width: 320px;
   height: 320px;
-  opacity: 0.04;
+  opacity: var(--crease-opacity);
   pointer-events: none;
 }
 
@@ -54,7 +54,7 @@
 
 .desc {
   font-size: 16px;
-  color: #c9c9c4;
+  color: var(--color-body);
   line-height: 1.7;
   max-width: 480px;
   margin-bottom: 28px;

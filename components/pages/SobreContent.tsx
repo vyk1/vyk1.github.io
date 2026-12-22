@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PageShell from "@/components/PageShell";
+import CvDownloadLink from "@/components/CvDownloadLink";
 import Mdx from "@/components/Mdx";
 import { getSobreContent, getEducation } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
@@ -31,15 +32,9 @@ export default function SobreContent({ lang }: { lang: Lang }) {
       </section>
 
       <div className={styles.cvActions}>
-        <a
-          className={styles.cvButton}
-          href={`/cv/victoria-botelho-martins-${lang}-claro.pdf`}
-          download
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {dict.sobrePage.baixarClaro}
-        </a>
+        <CvDownloadLink lang={lang} className={styles.cvButton}>
+          {dict.sobrePage.baixarCv}
+        </CvDownloadLink>
       </div>
 
       <section className={styles.bottom}>

@@ -9,6 +9,8 @@ type Dictionary = {
     experiencia: string;
     posts: string;
     downloadPdf: string;
+    temaClaro: string;
+    temaEscuro: string;
   };
   hero: {
     eyebrow: string;
@@ -38,7 +40,7 @@ type Dictionary = {
   };
   sobrePage: {
     title: string;
-    baixarClaro: string;
+    baixarCv: string;
   };
   projectDetail: {
     repo: string;
@@ -54,6 +56,8 @@ export const dictionaries: Record<Lang, Dictionary> = {
       experiencia: "Experiência",
       posts: "Posts",
       downloadPdf: "Baixar PDF",
+      temaClaro: "Mudar para o tema claro",
+      temaEscuro: "Mudar para o tema escuro",
     },
     hero: {
       eyebrow: "Backend Engineer",
@@ -78,7 +82,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projetos", todos: "todos", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "Sobre", baixarClaro: "Baixar currículo — versão clara (PDF)" },
+    sobrePage: { title: "Sobre", baixarCv: "Baixar currículo (PDF)" },
     projectDetail: { repo: "Repositório →", live: "Ver no ar →" },
   },
   en: {
@@ -88,6 +92,8 @@ export const dictionaries: Record<Lang, Dictionary> = {
       experiencia: "Experience",
       posts: "Posts",
       downloadPdf: "Download PDF",
+      temaClaro: "Switch to light theme",
+      temaEscuro: "Switch to dark theme",
     },
     hero: {
       eyebrow: "Backend Engineer",
@@ -112,7 +118,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projects", todos: "all", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "About", baixarClaro: "Download CV — light version (PDF)" },
+    sobrePage: { title: "About", baixarCv: "Download CV (PDF)" },
     projectDetail: { repo: "Repository →", live: "Live site →" },
   },
 };
