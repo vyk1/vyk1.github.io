@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { getAllExperience } from "@/lib/content";
-import styles from "../../app/page.module.css";
+import styles from "./HomeContent.module.css";
 
 export default async function HomeContent({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);

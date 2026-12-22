@@ -2,7 +2,7 @@ import PageShell from "@/components/PageShell";
 import Mdx from "@/components/Mdx";
 import type { Post } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
-import styles from "../../app/blog/[slug]/page.module.css";
+import styles from "./PostDetailContent.module.css";
 
 export default function PostDetailContent({ lang, post }: { lang: Lang; post: Post }) {
   const currentPath = lang === "en" ? `/en/blog/${post.slug}` : `/blog/${post.slug}`;

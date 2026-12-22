@@ -26,7 +26,7 @@ export default function Header({ lang, currentPath }: HeaderProps) {
 
   return (
     <nav className={styles.nav}>
-      <Link href={home} className={styles.logoLink} aria-label="Victoria Botelho Martins - Início">
+      <Link href={home} className={styles.logoLink} aria-label={dict.nav.inicio}>
         <Logo size={36} />
       </Link>
       <div className={styles.links}>

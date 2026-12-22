@@ -2,7 +2,7 @@ import PageShell from "@/components/PageShell";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import { getAllProjects } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
-import styles from "../../app/projetos/page.module.css";
+import styles from "./ProjetosContent.module.css";
 
 export default function ProjetosContent({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);

@@ -3,7 +3,7 @@ import PageShell from "@/components/PageShell";
 import Mdx from "@/components/Mdx";
 import type { Project } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
-import styles from "../../app/projetos/[slug]/page.module.css";
+import styles from "./ProjectDetailContent.module.css";
 
 const VIDEO_EXTENSIONS = ["webm", "mp4"];
 

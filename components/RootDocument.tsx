@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import "../app/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
@@ -20,21 +19,22 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-export const metadata: Metadata = {
-  title: "Victoria Botelho Martins",
-  description: "Backend Engineer — Java, AWS, Open Source, sistemas distribuídos.",
-};
-
 // O site é export estático (`output: "export"`), então o HTML sai sempre no
 // tema padrão — não há servidor pra decidir. Se o tema escolhido só fosse
 // aplicado depois da hidratação, quem usa o claro veria uma piscada escura a
 // cada navegação. Este script roda antes da primeira pintura.
 const APLICAR_TEMA = `try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light'}}catch(e){}`;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+// O <html> de cada idioma. As rotas em português e em inglês têm layouts raiz
+// separados (app/(pt) e app/(en)) justamente para que o atributo lang seja o
+// certo em cada uma; tudo o que elas têm em comum mora aqui.
+export default function RootDocument({
+  lang,
+  children,
+}: Readonly<{ lang: string; children: React.ReactNode }>) {
   return (
     <html
-      lang="pt-br"
+      lang={lang}
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >

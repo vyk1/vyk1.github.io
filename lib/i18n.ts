@@ -11,6 +11,7 @@ type Dictionary = {
     downloadPdf: string;
     temaClaro: string;
     temaEscuro: string;
+    inicio: string;
   };
   hero: {
     eyebrow: string;
@@ -40,6 +41,7 @@ type Dictionary = {
   };
   sobrePage: {
     title: string;
+    fotoAlt: string;
   };
   projectDetail: {
     repo: string;
@@ -57,6 +59,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       downloadPdf: "Baixar PDF",
       temaClaro: "Mudar para o tema claro",
       temaEscuro: "Mudar para o tema escuro",
+      inicio: "Victoria Botelho Martins - Início",
     },
     hero: {
       eyebrow: "Backend Engineer",
@@ -81,7 +84,10 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projetos", todos: "todos", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "Sobre" },
+    sobrePage: {
+      title: "Sobre",
+      fotoAlt: "Dalila, Estelar, Freya e Tinininha",
+    },
     projectDetail: { repo: "Repositório →", live: "Ver no ar →" },
   },
   en: {
@@ -93,6 +99,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       downloadPdf: "Download PDF",
       temaClaro: "Switch to light theme",
       temaEscuro: "Switch to dark theme",
+      inicio: "Victoria Botelho Martins - Home",
     },
     hero: {
       eyebrow: "Backend Engineer",
@@ -117,7 +124,10 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projects", todos: "all", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "About" },
+    sobrePage: {
+      title: "About",
+      fotoAlt: "Dalila, Estelar, Freya and Tinininha",
+    },
     projectDetail: { repo: "Repository →", live: "Live site →" },
   },
 };

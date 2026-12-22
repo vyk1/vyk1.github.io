@@ -3,7 +3,7 @@ import PageShell from "@/components/PageShell";
 import Mdx from "@/components/Mdx";
 import { getSobreContent, getEducation } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
-import styles from "../../app/sobre/page.module.css";
+import styles from "./SobreContent.module.css";
 
 export default function SobreContent({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);
@@ -32,7 +32,7 @@ export default function SobreContent({ lang }: { lang: Lang }) {
 
       <section className={styles.bottom}>
         <div className={styles.bottomImage}>
-          <Image src="/images/fur-on-canvas.jpg" alt="Dalila, Estelar, Freya e Tinininha" fill />
+          <Image src="/images/fur-on-canvas.jpg" alt={dict.sobrePage.fotoAlt} fill />
         </div>
         <p className={styles.bottomCaption}>Dalila (w), Estelar (g), Freya (b) and Tinininha (bw) - Fur on Canvas, 2026</p>
       </section>
