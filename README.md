@@ -41,6 +41,10 @@ links, são sempre lidos do `.mdx` em PT). Imagens/vídeos referenciados no fron
 Posts (`content/posts/*.mdx`) e experiência (`content/experience/*.mdx`) seguem o mesmo padrão
 de frontmatter + corpo em Markdown. Ver `lib/content.ts` para os campos esperados de cada tipo.
 
+`content/pages/cv.mdx` guarda o que é exclusivo do PDF do currículo: `skillGroups` (as skills
+agrupadas por função, com curadoria manual) e `education`. Os projetos que entram no PDF são os
+marcados com `cv: true` no frontmatter — o site continua listando todos em `/projetos`.
+
 ## Scripts
 
 | comando               | o que faz                                                        |

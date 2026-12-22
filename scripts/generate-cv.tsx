@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as React from "react";
 import { Document, Page, Text, View, StyleSheet, Link, renderToFile } from "@react-pdf/renderer";
-import { getAllExperience, getAllProjects, getSkills } from "../lib/content";
+import { getAllExperience, getCvProjects, getSkillGroups, getEducation } from "../lib/content";
 import { formatDateRange } from "../lib/format";
 import { getDictionary, type Lang } from "../lib/i18n";
 
@@ -79,26 +79,54 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     lineHeight: 1.5,
   },
-  tagRow: {
+  skillGroup: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 4,
-    marginBottom: 10,
+    marginBottom: 5,
   },
-  tag: {
+  skillGroupLabel: {
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
+    width: 132,
+    paddingRight: 8,
+    paddingTop: 2,
+  },
+  skillGroupItems: {
+    fontSize: 9,
+    color: "#c9c9c4",
+    flex: 1,
+    paddingTop: 2,
+    lineHeight: 1.4,
+  },
+  projectStack: {
     fontSize: 8,
     color: brasa.textSecondary,
-    border: `1px solid ${brasa.border}`,
-    borderRadius: 3,
-    padding: "2 5",
+    marginBottom: 8,
+  },
+  educationItem: {
+    marginBottom: 6,
   },
 });
+
+const PDF_SAFE: Record<string, string> = {
+  "\u2192": "->",
+  "\u2190": "<-",
+  "\u21d2": "=>",
+  "\u2022": "-",
+  "\u2713": "v",
+};
+
+// As fontes padrao do react-pdf (Helvetica) cobrem WinAnsi. Qualquer caractere
+// fora disso sai como lixo no PDF — foi o que aconteceu com a seta de
+// "palavra -> dica" na descricao do CrossForge.
+const pdfSafe = (text: string) =>
+  text.replace(/[\u2190\u2192\u21d2\u2022\u2713]/g, (char) => PDF_SAFE[char] ?? char);
 
 function CvDocument({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);
   const experience = getAllExperience(lang);
-  const projects = getAllProjects(lang);
-  const skills = getSkills();
+  const projects = getCvProjects(lang);
+  const skillGroups = getSkillGroups(lang);
+  const education = getEducation(lang);
 
   return (
     <Document>
@@ -127,26 +155,38 @@ function CvDocument({ lang }: { lang: Lang }) {
             <Text style={styles.itemSubtitle}>{formatDateRange(item.startDate, item.endDate)}</Text>
             {item.highlights.map((highlight) => (
               <Text key={highlight} style={styles.itemBody}>
-                • {highlight}
+                • {pdfSafe(highlight)}
               </Text>
             ))}
           </View>
         ))}
 
         <Text style={styles.sectionTitle}>{dict.sections.skills}</Text>
-        <View style={styles.tagRow}>
-          {skills.map((skill) => (
-            <Text key={skill} style={styles.tag}>
-              {skill}
-            </Text>
-          ))}
-        </View>
+        {skillGroups.map((group) => (
+          <View key={group.label} style={styles.skillGroup} wrap={false}>
+            <Text style={styles.skillGroupLabel}>{group.label}</Text>
+            <Text style={styles.skillGroupItems}>{group.items.join(" · ")}</Text>
+          </View>
+        ))}
 
         <Text style={styles.sectionTitle}>{dict.projetosPage.title}</Text>
         {projects.map((project) => (
           <View key={project.slug} wrap={false}>
             <Text style={styles.itemTitle}>{project.title}</Text>
-            <Text style={styles.itemBody}>{project.description}</Text>
+            <Text style={styles.itemBody}>{pdfSafe(project.description)}</Text>
+            {project.stack.length > 0 && (
+              <Text style={styles.projectStack}>{project.stack.join(" · ")}</Text>
+            )}
+          </View>
+        ))}
+
+        <Text style={styles.sectionTitle}>{dict.sections.formacao}</Text>
+        {education.map((item) => (
+          <View key={`${item.degree}-${item.school}`} style={styles.educationItem} wrap={false}>
+            <Text style={styles.itemTitle}>{item.degree}</Text>
+            <Text style={styles.itemSubtitle}>
+              {item.school} · {formatDateRange(item.startDate, item.endDate)}
+            </Text>
           </View>
         ))}
       </Page>
