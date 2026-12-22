@@ -15,6 +15,9 @@ export type Project = {
   liveUrl: string | null;
   featured: boolean;
   order: number;
+  // Curadoria do PDF: só projetos com `cv: true` no frontmatter entram no
+  // currículo. O site continua listando todos em /projetos.
+  cv: boolean;
   body: string;
 };
 
@@ -82,6 +85,7 @@ export function getAllProjects(lang: "pt" | "en" = "pt"): Project[] {
       liveUrl: data.liveUrl ?? null,
       featured: data.featured ?? false,
       order: data.order ?? 0,
+      cv: data.cv ?? false,
       body,
     } satisfies Project;
   });
@@ -155,11 +159,56 @@ export function getSobreContent(lang: "pt" | "en" = "pt"): string {
   return content;
 }
 
-export function getSkills(): string[] {
-  const skills = new Set<string>();
-  getAllProjects().forEach((project) => project.stack.forEach((tech) => skills.add(tech)));
-  getAllExperience().forEach((experience) => experience.stack.forEach((tech) => skills.add(tech)));
-  return Array.from(skills).sort((a, b) => a.localeCompare(b));
+export type SkillGroup = {
+  label: string;
+  items: string[];
+};
+
+export type Education = {
+  degree: string;
+  school: string;
+  startDate: string | null;
+  endDate: string | null;
+};
+
+// Os projetos que entram no PDF do currículo (`cv: true` no frontmatter).
+// Se nenhum estiver marcado, cai pros 4 primeiros pela `order`, pra nunca
+// gerar um currículo sem seção de projetos.
+export function getCvProjects(lang: "pt" | "en" = "pt"): Project[] {
+  const all = getAllProjects(lang);
+  const selected = all.filter((project) => project.cv);
+  return selected.length > 0 ? selected : all.slice(0, 4);
+}
+
+const readCvData = () => {
+  const filePath = path.join(CONTENT_DIR, "pages", "cv.mdx");
+  const { data } = matter(fs.readFileSync(filePath, "utf8"));
+  return data;
+};
+
+// Antes essa lista era derivada da stack de todo projeto/experiência e ordenada
+// alfabeticamente — ~40 tags sem hierarquia. Agora vem da curadoria explícita
+// em content/pages/cv.mdx.
+export function getSkillGroups(lang: "pt" | "en" = "pt"): SkillGroup[] {
+  const groups = readCvData().skillGroups ?? [];
+  const en = lang === "en";
+
+  return groups.map((group: Record<string, unknown>) => ({
+    label: ((en && group.label_en) || group.label) as string,
+    items: ((en && group.items_en) || group.items || []) as string[],
+  }));
+}
+
+export function getEducation(lang: "pt" | "en" = "pt"): Education[] {
+  const entries = readCvData().education ?? [];
+  const en = lang === "en";
+
+  return entries.map((entry: Record<string, unknown>) => ({
+    degree: ((en && entry.degree_en) || entry.degree) as string,
+    school: ((en && entry.school_en) || entry.school) as string,
+    startDate: entry.startDate ? String(entry.startDate) : null,
+    endDate: entry.endDate ? String(entry.endDate) : null,
+  }));
 }
 
 export type Publication = {

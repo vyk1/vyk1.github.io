@@ -13,7 +13,7 @@
   right: -40px;
   width: 320px;
   height: 320px;
-  opacity: 0.04;
+  opacity: var(--crease-opacity);
   pointer-events: none;
 }
 
@@ -31,7 +31,7 @@
 
 .eyebrow {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--color-accent);
@@ -47,14 +47,14 @@
 }
 
 .role {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--color-text-secondary);
   margin-bottom: 24px;
 }
 
 .desc {
-  font-size: 14px;
-  color: #c9c9c4;
+  font-size: 16px;
+  color: var(--color-body);
   line-height: 1.7;
   max-width: 480px;
   margin-bottom: 28px;
@@ -67,7 +67,7 @@
 }
 
 .btn {
-  font-size: 12px;
+  font-size: 13px;
   padding: 10px 20px;
   border-radius: 2px;
 }
@@ -87,13 +87,23 @@
   color: var(--color-text);
 }
 
+/* Era flex + flex-wrap: com o rótulo em 13px (antes 11px) o terceiro número
+   não cabia mais na linha e quebrava pra baixo. Grid de 3 colunas fixa os três
+   na mesma linha independente do comprimento do rótulo; abaixo de 640px eles
+   empilham, porque três colunas num celular ficariam estreitas demais. */
 .stats {
-  display: flex;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 32px;
   margin-top: 56px;
   padding-top: 28px;
   border-top: 1px solid var(--color-divider);
-  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .stat b {
@@ -103,6 +113,6 @@
 }
 
 .stat span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }

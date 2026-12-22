@@ -10,9 +10,9 @@
 }
 
 .prose {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
-  color: #c9c9c4;
+  color: var(--color-body);
   max-width: 560px;
 }
 
@@ -41,7 +41,7 @@
 .seeAll {
   display: inline-block;
   margin-top: 20px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--color-text-secondary);
 }
 
@@ -49,25 +49,3 @@
   color: var(--color-text);
 }
 
-.bottom {
-  margin-top: 80px;
-}
-
-.bottomImage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.bottomImage img {
-  object-fit: cover;
-}
-
-.bottomCaption {
-  margin-top: 10px;
-  font-size: 12px;
-  font-style: italic;
-  color: var(--color-text-secondary);
-}

@@ -41,6 +41,14 @@ links, são sempre lidos do `.mdx` em PT). Imagens/vídeos referenciados no fron
 Posts (`content/posts/*.mdx`) e experiência (`content/experience/*.mdx`) seguem o mesmo padrão
 de frontmatter + corpo em Markdown. Ver `lib/content.ts` para os campos esperados de cada tipo.
 
+O `generate:cv` produz quatro arquivos: `-pt.pdf` e `-en.pdf` no tema escuro (os que o
+Header linka) e `-pt-claro.pdf` e `-en-claro.pdf` na variante clara, para impressão. Os dados
+e o layout são os mesmos — só muda a paleta, em `temas` no próprio script.
+
+`content/pages/cv.mdx` guarda o que é exclusivo do PDF do currículo: `skillGroups` (as skills
+agrupadas por função, com curadoria manual) e `education`. Os projetos que entram no PDF são os
+marcados com `cv: true` no frontmatter — o site continua listando todos em `/projetos`.
+
 ## Scripts
 
 | comando               | o que faz                                                        |
@@ -48,7 +56,7 @@ de frontmatter + corpo em Markdown. Ver `lib/content.ts` para os campos esperado
 | `npm run dev`           | servidor de desenvolvimento                                       |
 | `npm run build`         | export estático (`next build` → `out/`) + `postbuild` (redirects) |
 | `npm run lint`          | ESLint                                                             |
-| `npm run generate:cv`   | gera `public/cv/*.pdf` (PT/EN) a partir de `content/`             |
+| `npm run generate:cv`   | gera `public/cv/*.pdf` (PT/EN × escuro/claro) a partir de `content/` |
 
 ## Deploy
 

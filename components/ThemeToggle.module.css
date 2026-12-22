@@ -1,0 +1,55 @@
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 42px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.track:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.track:disabled {
+  cursor: default;
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  /* `top: 50%` + translateY(-50%) centraliza sem depender da altura exata, e
+     deixa o translateX livre pro deslize. */
+  transform: translate(0, -50%);
+}
+
+.track[data-claro] .thumb {
+  transform: translate(20px, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thumb {
+    transition: transform 0.2s ease;
+  }
+}

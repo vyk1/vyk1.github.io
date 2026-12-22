@@ -9,6 +9,8 @@ type Dictionary = {
     experiencia: string;
     posts: string;
     downloadPdf: string;
+    temaClaro: string;
+    temaEscuro: string;
   };
   hero: {
     eyebrow: string;
@@ -22,6 +24,8 @@ type Dictionary = {
     skills: string;
     projetosDestaque: string;
     experiencia: string;
+    projetosCv: string;
+    formacao: string;
     publicacoes: string;
     verTodos: string;
   };
@@ -51,10 +55,12 @@ export const dictionaries: Record<Lang, Dictionary> = {
       experiencia: "Experiência",
       posts: "Posts",
       downloadPdf: "Baixar PDF",
+      temaClaro: "Mudar para o tema claro",
+      temaEscuro: "Mudar para o tema escuro",
     },
     hero: {
       eyebrow: "Backend Engineer",
-      role: "Java · AWS · Open Source · Sistemas distribuídos",
+      role: "Java · AWS · Automação de processos · Sistemas distribuídos",
       desc: "Motores de conciliação financeira que eliminam trabalho manual em escala — e baixo em Drop C pra desligar a cabeça depois do expediente.",
       verProjetos: "Ver projetos",
       stats: [
@@ -68,6 +74,8 @@ export const dictionaries: Record<Lang, Dictionary> = {
       skills: "Skills",
       projetosDestaque: "Projetos em destaque",
       experiencia: "Experiência",
+      projetosCv: "Alguns projetos",
+      formacao: "Formação",
       publicacoes: "Publicações",
       verTodos: "Ver todos os projetos →",
     },
@@ -83,10 +91,12 @@ export const dictionaries: Record<Lang, Dictionary> = {
       experiencia: "Experience",
       posts: "Posts",
       downloadPdf: "Download PDF",
+      temaClaro: "Switch to light theme",
+      temaEscuro: "Switch to dark theme",
     },
     hero: {
       eyebrow: "Backend Engineer",
-      role: "Java · AWS · Open Source · Distributed systems",
+      role: "Java · AWS · Process automation · Distributed systems",
       desc: "Financial reconciliation engines that remove manual work at scale — and low Drop C bass to switch my brain off after hours.",
       verProjetos: "See projects",
       stats: [
@@ -100,6 +110,8 @@ export const dictionaries: Record<Lang, Dictionary> = {
       skills: "Skills",
       projetosDestaque: "Featured projects",
       experiencia: "Experience",
+      projetosCv: "Selected projects",
+      formacao: "Education",
       publicacoes: "Publications",
       verTodos: "See all projects →",
     },
