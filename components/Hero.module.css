@@ -87,13 +87,23 @@
   color: var(--color-text);
 }
 
+/* Era flex + flex-wrap: com o rótulo em 13px (antes 11px) o terceiro número
+   não cabia mais na linha e quebrava pra baixo. Grid de 3 colunas fixa os três
+   na mesma linha independente do comprimento do rótulo; abaixo de 640px eles
+   empilham, porque três colunas num celular ficariam estreitas demais. */
 .stats {
-  display: flex;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 32px;
   margin-top: 56px;
   padding-top: 28px;
   border-top: 1px solid var(--color-divider);
-  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .stat b {

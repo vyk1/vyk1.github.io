@@ -38,6 +38,7 @@ type Dictionary = {
   };
   sobrePage: {
     title: string;
+    baixarClaro: string;
   };
   projectDetail: {
     repo: string;
@@ -77,7 +78,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projetos", todos: "todos", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "Sobre" },
+    sobrePage: { title: "Sobre", baixarClaro: "Baixar currículo — versão clara (PDF)" },
     projectDetail: { repo: "Repositório →", live: "Ver no ar →" },
   },
   en: {
@@ -111,7 +112,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projects", todos: "all", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "About" },
+    sobrePage: { title: "About", baixarClaro: "Download CV — light version (PDF)" },
     projectDetail: { repo: "Repository →", live: "Live site →" },
   },
 };
