@@ -40,7 +40,6 @@ type Dictionary = {
   };
   sobrePage: {
     title: string;
-    baixarCv: string;
   };
   projectDetail: {
     repo: string;
@@ -82,7 +81,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projetos", todos: "todos", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "Sobre", baixarCv: "Baixar currículo (PDF)" },
+    sobrePage: { title: "Sobre" },
     projectDetail: { repo: "Repositório →", live: "Ver no ar →" },
   },
   en: {
@@ -118,7 +117,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     },
     projetosPage: { title: "Projects", todos: "all", repo: "repo →", live: "live →" },
     blogPage: { title: "Posts" },
-    sobrePage: { title: "About", baixarCv: "Download CV (PDF)" },
+    sobrePage: { title: "About" },
     projectDetail: { repo: "Repository →", live: "Live site →" },
   },
 };

@@ -88,24 +88,3 @@
   font-size: 13px;
   color: var(--color-text-secondary);
 }
-
-/* Alinhado à esquerda, na mesma coluna do texto — o PDF claro é uma opção
-   pra quem vai imprimir, não a ação principal da página. */
-.cvActions {
-  margin-top: 40px;
-  max-width: 640px;
-}
-
-.cvButton {
-  display: inline-block;
-  padding: 10px 16px;
-  font-size: 13px;
-  color: var(--color-accent);
-  border: 1px solid var(--color-divider);
-  border-radius: 4px;
-  transition: border-color 0.15s ease;
-}
-
-.cvButton:hover {
-  border-color: var(--color-accent);
-}
