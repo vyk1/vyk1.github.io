@@ -100,10 +100,16 @@ const styles = StyleSheet.create({
   projectStack: {
     fontSize: 8,
     color: brasa.textSecondary,
-    marginBottom: 8,
+    marginBottom: 3,
   },
   educationItem: {
     marginBottom: 6,
+  },
+  projectLink: {
+    fontSize: 8,
+    color: brasa.accent,
+    textDecoration: "none",
+    marginBottom: 8,
   },
 });
 
@@ -120,6 +126,11 @@ const PDF_SAFE: Record<string, string> = {
 // "palavra -> dica" na descricao do CrossForge.
 const pdfSafe = (text: string) =>
   text.replace(/[\u2190\u2192\u21d2\u2022\u2713]/g, (char) => PDF_SAFE[char] ?? char);
+
+// No PDF o link precisa ser legível impresso, não só clicável: mostra o
+// endereço sem protocolo nem barra final. Projetos sem repositório público
+// (SAAS, por exemplo) caem pro link do sistema no ar.
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 function CvDocument({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);
@@ -176,6 +187,11 @@ function CvDocument({ lang }: { lang: Lang }) {
             <Text style={styles.itemBody}>{pdfSafe(project.description)}</Text>
             {project.stack.length > 0 && (
               <Text style={styles.projectStack}>{project.stack.join(" · ")}</Text>
+            )}
+            {(project.repoUrl || project.liveUrl) && (
+              <Link style={styles.projectLink} src={(project.repoUrl ?? project.liveUrl) as string}>
+                {displayUrl((project.repoUrl ?? project.liveUrl) as string)}
+              </Link>
             )}
           </View>
         ))}
