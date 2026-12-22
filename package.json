@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/generate-redirects.mjs",
+    "postbuild": "node scripts/generate-redirects.mjs && node scripts/generate-404.mjs",
     "start": "next start",
     "lint": "eslint",
     "generate:cv": "tsx scripts/generate-cv.tsx"
