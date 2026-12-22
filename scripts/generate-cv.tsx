@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     textDecoration: "none",
   },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: "Helvetica-Bold",
     marginTop: 18,
     marginBottom: 8,
@@ -69,12 +69,12 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   itemSubtitle: {
-    fontSize: 9,
+    fontSize: 9.5,
     color: brasa.textSecondary,
     marginBottom: 4,
   },
   itemBody: {
-    fontSize: 9,
+    fontSize: 10,
     color: "#c9c9c4",
     marginBottom: 8,
     lineHeight: 1.5,
@@ -84,21 +84,21 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   skillGroupLabel: {
-    fontSize: 9,
+    fontSize: 10,
     fontFamily: "Helvetica-Bold",
-    width: 132,
+    width: 146,
     paddingRight: 8,
     paddingTop: 2,
   },
   skillGroupItems: {
-    fontSize: 9,
+    fontSize: 10,
     color: "#c9c9c4",
     flex: 1,
     paddingTop: 2,
     lineHeight: 1.4,
   },
   projectStack: {
-    fontSize: 8,
+    fontSize: 9,
     color: brasa.textSecondary,
     marginBottom: 3,
   },
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   projectLink: {
-    fontSize: 8,
+    fontSize: 9,
     color: brasa.accent,
     textDecoration: "none",
     marginBottom: 8,
@@ -180,7 +180,7 @@ function CvDocument({ lang }: { lang: Lang }) {
           </View>
         ))}
 
-        <Text style={styles.sectionTitle}>{dict.projetosPage.title}</Text>
+        <Text style={styles.sectionTitle}>{dict.sections.projetosCv}</Text>
         {projects.map((project) => (
           <View key={project.slug} wrap={false}>
             <Text style={styles.itemTitle}>{project.title}</Text>

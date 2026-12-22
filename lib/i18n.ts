@@ -22,6 +22,7 @@ type Dictionary = {
     skills: string;
     projetosDestaque: string;
     experiencia: string;
+    projetosCv: string;
     formacao: string;
     publicacoes: string;
     verTodos: string;
@@ -69,6 +70,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       skills: "Skills",
       projetosDestaque: "Projetos em destaque",
       experiencia: "Experiência",
+      projetosCv: "Alguns projetos",
       formacao: "Formação",
       publicacoes: "Publicações",
       verTodos: "Ver todos os projetos →",
@@ -102,6 +104,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
       skills: "Skills",
       projetosDestaque: "Featured projects",
       experiencia: "Experience",
+      projetosCv: "Selected projects",
       formacao: "Education",
       publicacoes: "Publications",
       verTodos: "See all projects →",
