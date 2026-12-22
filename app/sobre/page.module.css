@@ -8,16 +8,20 @@
 .prose {
   font-size: 18px;
   font-weight: 400;
-  line-height: 1.85;
+  line-height: 1.75;
   letter-spacing: 0.01em;
   color: #c9c9c4;
   max-width: 640px;
-  text-align: justify;
-  text-align-last: left;
+  /* Era `justify`. Sem hifenização (o browser não hifeniza pt-BR por padrão),
+     justificar uma coluna estreita abre rios de espaço entre as palavras. */
+  text-align: left;
 }
 
+/* O respiro entre parágrafos precisa ser maior que o espaço entre as linhas
+   de um mesmo parágrafo — antes eram ambos ~18px, então os blocos não se
+   separavam visualmente. */
 .prose p {
-  margin-bottom: 18px;
+  margin-bottom: 30px;
 }
 
 .prose p:last-child {
@@ -27,4 +31,29 @@
 .prose a {
   color: var(--color-accent);
   font-weight: 500;
+}
+
+/* Foto: mesma largura da coluna de texto, pra não descolar do prose. */
+.bottom {
+  margin-top: 56px;
+  max-width: 640px;
+}
+
+.bottomImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bottomImage img {
+  object-fit: cover;
+}
+
+.bottomCaption {
+  margin-top: 10px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--color-text-secondary);
 }

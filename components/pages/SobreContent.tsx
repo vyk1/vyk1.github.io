@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PageShell from "@/components/PageShell";
 import Mdx from "@/components/Mdx";
 import { getSobreContent } from "@/lib/content";
@@ -15,6 +16,13 @@ export default function SobreContent({ lang }: { lang: Lang }) {
       <div className={styles.prose}>
         <Mdx source={content} />
       </div>
+
+      <section className={styles.bottom}>
+        <div className={styles.bottomImage}>
+          <Image src="/images/fur-on-canvas.jpg" alt="Dalila, Estelar, Freya e Tinininha" fill />
+        </div>
+        <p className={styles.bottomCaption}>Dalila (w), Estelar (g), Freya (b) and Tinininha (bw) - Fur on Canvas, 2026</p>
+      </section>
     </PageShell>
   );
 }
