@@ -33,7 +33,9 @@ components/     componentes de UI e components/pages/*Content.tsx (conteúdo de 
 content/        MDX + frontmatter: projects/, posts/, experience/, pages/
 lib/            leitura de content/ (content.ts), i18n (i18n.ts), formatação (format.ts)
 public/         assets estáticos — imagens de projetos em public/projects/<slug>/
-scripts/        generate-cv.tsx (currículo em PDF) e generate-redirects.mjs (redirects pós-build)
+scripts/        generate-cv.tsx (currículo em PDF) e, no postbuild,
+                generate-redirects.mjs (stubs das URLs antigas) e
+                generate-404.mjs (a página 404 servida pelo GitHub Pages)
 ```
 
 ## Conteúdo
