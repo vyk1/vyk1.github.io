@@ -12,106 +12,132 @@ import { getDictionary, type Lang } from "../lib/i18n";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const brasa = {
-  background: "#0A0A0A",
-  text: "#F5F5F0",
-  textSecondary: "#8A8A85",
-  border: "#2A2A2A",
-  accent: "#B5502F",
+type Theme = {
+  background: string;
+  text: string;
+  textSecondary: string;
+  textBody: string;
+  border: string;
+  accent: string;
 };
 
-const styles = StyleSheet.create({
-  page: {
-    backgroundColor: brasa.background,
-    color: brasa.text,
-    padding: 40,
-    fontSize: 10,
-    fontFamily: "Helvetica",
+// A variante clara existe pra impressão: fundo preto em A4 sai pesado e come
+// toner, e boa parte dos recrutadores ainda imprime. Mesmos dados, mesma
+// estrutura — só as cores mudam.
+const temas: Record<"escuro" | "claro", Theme> = {
+  escuro: {
+    background: "#0A0A0A",
+    text: "#F5F5F0",
+    textSecondary: "#8A8A85",
+    textBody: "#C9C9C4",
+    border: "#2A2A2A",
+    accent: "#B5502F",
   },
-  eyebrow: {
-    fontSize: 9,
-    color: brasa.accent,
-    letterSpacing: 2,
-    marginBottom: 6,
-    textTransform: "uppercase",
+  claro: {
+    background: "#FFFFFF",
+    text: "#1A1A18",
+    textSecondary: "#6A6A66",
+    textBody: "#3A3A38",
+    border: "#DEDED9",
+    accent: "#9C4226",
   },
-  name: {
-    fontSize: 22,
-    fontFamily: "Helvetica-Bold",
-    marginBottom: 4,
-  },
-  role: {
-    fontSize: 11,
-    color: brasa.textSecondary,
-    marginBottom: 4,
-  },
-  links: {
-    flexDirection: "row",
-    gap: 12,
-    marginBottom: 20,
-  },
-  link: {
-    fontSize: 9,
-    color: brasa.accent,
-    textDecoration: "none",
-  },
-  sectionTitle: {
-    fontSize: 13,
-    fontFamily: "Helvetica-Bold",
-    marginTop: 18,
-    marginBottom: 8,
-    borderBottom: `1px solid ${brasa.border}`,
-    paddingBottom: 4,
-  },
-  itemTitle: {
-    fontSize: 11,
-    fontFamily: "Helvetica-Bold",
-    marginBottom: 2,
-  },
-  itemSubtitle: {
-    fontSize: 9.5,
-    color: brasa.textSecondary,
-    marginBottom: 4,
-  },
-  itemBody: {
-    fontSize: 10,
-    color: "#c9c9c4",
-    marginBottom: 8,
-    lineHeight: 1.5,
-  },
-  skillGroup: {
-    flexDirection: "row",
-    marginBottom: 5,
-  },
-  skillGroupLabel: {
-    fontSize: 10,
-    fontFamily: "Helvetica-Bold",
-    width: 146,
-    paddingRight: 8,
-    paddingTop: 2,
-  },
-  skillGroupItems: {
-    fontSize: 10,
-    color: "#c9c9c4",
-    flex: 1,
-    paddingTop: 2,
-    lineHeight: 1.4,
-  },
-  projectStack: {
-    fontSize: 9,
-    color: brasa.textSecondary,
-    marginBottom: 3,
-  },
-  educationItem: {
-    marginBottom: 6,
-  },
-  projectLink: {
-    fontSize: 9,
-    color: brasa.accent,
-    textDecoration: "none",
-    marginBottom: 8,
-  },
-});
+};
+
+export type ThemeName = keyof typeof temas;
+
+const criarEstilos = (brasa: Theme) =>
+  StyleSheet.create({
+    page: {
+      backgroundColor: brasa.background,
+      color: brasa.text,
+      padding: 40,
+      fontSize: 10,
+      fontFamily: "Helvetica",
+    },
+    eyebrow: {
+      fontSize: 9,
+      color: brasa.accent,
+      letterSpacing: 2,
+      marginBottom: 6,
+      textTransform: "uppercase",
+    },
+    name: {
+      fontSize: 22,
+      fontFamily: "Helvetica-Bold",
+      marginBottom: 4,
+    },
+    role: {
+      fontSize: 11,
+      color: brasa.textSecondary,
+      marginBottom: 4,
+    },
+    links: {
+      flexDirection: "row",
+      gap: 12,
+      marginBottom: 20,
+    },
+    link: {
+      fontSize: 9,
+      color: brasa.accent,
+      textDecoration: "none",
+    },
+    sectionTitle: {
+      fontSize: 13,
+      fontFamily: "Helvetica-Bold",
+      marginTop: 18,
+      marginBottom: 8,
+      borderBottom: `1px solid ${brasa.border}`,
+      paddingBottom: 4,
+    },
+    itemTitle: {
+      fontSize: 11,
+      fontFamily: "Helvetica-Bold",
+      marginBottom: 2,
+    },
+    itemSubtitle: {
+      fontSize: 9.5,
+      color: brasa.textSecondary,
+      marginBottom: 4,
+    },
+    itemBody: {
+      fontSize: 10,
+      color: brasa.textBody,
+      marginBottom: 8,
+      lineHeight: 1.5,
+    },
+    skillGroup: {
+      flexDirection: "row",
+      marginBottom: 5,
+    },
+    skillGroupLabel: {
+      fontSize: 10,
+      fontFamily: "Helvetica-Bold",
+      width: 146,
+      paddingRight: 8,
+      paddingTop: 2,
+    },
+    skillGroupItems: {
+      fontSize: 10,
+      color: brasa.textBody,
+      flex: 1,
+      paddingTop: 2,
+      lineHeight: 1.4,
+    },
+    projectStack: {
+      fontSize: 9,
+      color: brasa.textSecondary,
+      marginBottom: 3,
+    },
+    educationItem: {
+      marginBottom: 6,
+    },
+    projectLink: {
+      fontSize: 9,
+      color: brasa.accent,
+      textDecoration: "none",
+      marginBottom: 8,
+    },
+  });
 
 const PDF_SAFE: Record<string, string> = {
   "\u2192": "->",
@@ -132,7 +158,8 @@ const pdfSafe = (text: string) =>
 // (SAAS, por exemplo) caem pro link do sistema no ar.
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-function CvDocument({ lang }: { lang: Lang }) {
+function CvDocument({ lang, tema }: { lang: Lang; tema: ThemeName }) {
+  const styles = criarEstilos(temas[tema]);
   const dict = getDictionary(lang);
   const experience = getAllExperience(lang);
   const projects = getCvProjects(lang);
@@ -213,10 +240,15 @@ function CvDocument({ lang }: { lang: Lang }) {
 async function main() {
   const outDir = path.join(__dirname, "..", "public", "cv");
 
+  // O tema escuro mantém o nome de arquivo original (é o que o Header linka);
+  // o claro ganha o sufixo -claro.
   for (const lang of ["pt", "en"] as const) {
-    const outputPath = path.join(outDir, `victoria-botelho-martins-${lang}.pdf`);
-    await renderToFile(<CvDocument lang={lang} />, outputPath);
-    console.log(`CV (${lang}) gerado em ${outputPath}`);
+    for (const tema of ["escuro", "claro"] as const) {
+      const sufixo = tema === "claro" ? "-claro" : "";
+      const outputPath = path.join(outDir, `victoria-botelho-martins-${lang}${sufixo}.pdf`);
+      await renderToFile(<CvDocument lang={lang} tema={tema} />, outputPath);
+      console.log(`CV (${lang}, ${tema}) gerado em ${outputPath}`);
+    }
   }
 }
 
